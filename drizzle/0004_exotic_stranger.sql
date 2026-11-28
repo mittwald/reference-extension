@@ -1,0 +1,1 @@
+ALTER TABLE "glasspane_instance" ALTER COLUMN "targetUrl" DROP NOT NULL;

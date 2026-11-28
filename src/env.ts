@@ -15,4 +15,8 @@ export const getEnvironmentVariables = () =>
         ENCRYPTION_MASTER_PASSWORD: str(),
         ENCRYPTION_SALT: str(),
         RUN_MIGRATIONS_ON_STARTUP: bool({ default: true }),
+        GLASSPANE_IMAGE: str(),
+        GLASSPANE_CONTAINER_PORT: str({ default: "3000" }),
+        GLASSPANE_JWT_PRIVATE_KEY: str(),
+        GLASSPANE_JWT_PUBLIC_KEY: str(),
     });

@@ -1,0 +1,1 @@
+ALTER TABLE "glasspane_instance" ADD COLUMN "glasspaneUrl" text;

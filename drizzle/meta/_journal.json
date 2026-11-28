@@ -15,6 +15,55 @@
       "when": 1769939796346,
       "tag": "0001_perpetual_johnny_blaze",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1776191168142,
+      "tag": "0002_outstanding_wilson_fisk",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1776197419209,
+      "tag": "0003_sparkling_maverick",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1776201506412,
+      "tag": "0004_exotic_stranger",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1776368950917,
+      "tag": "0005_loud_blackheart",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1776372853308,
+      "tag": "0006_chilly_thing",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1776709401633,
+      "tag": "0007_windy_kate_bishop",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1776712843811,
+      "tag": "0008_wonderful_the_anarchist",
+      "breakpoints": true
     }
   ]
 }

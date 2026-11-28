@@ -10,11 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as InstancesInstanceIdRouteImport } from './routes/instances/$instanceId'
 import { Route as ApiWebhooksMittwaldRouteImport } from './routes/api/webhooks.mittwald'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InstancesInstanceIdRoute = InstancesInstanceIdRouteImport.update({
+  id: '/instances/$instanceId',
+  path: '/instances/$instanceId',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiWebhooksMittwaldRoute = ApiWebhooksMittwaldRouteImport.update({
@@ -25,27 +31,31 @@ const ApiWebhooksMittwaldRoute = ApiWebhooksMittwaldRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/instances/$instanceId': typeof InstancesInstanceIdRoute
   '/api/webhooks/mittwald': typeof ApiWebhooksMittwaldRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/instances/$instanceId': typeof InstancesInstanceIdRoute
   '/api/webhooks/mittwald': typeof ApiWebhooksMittwaldRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/instances/$instanceId': typeof InstancesInstanceIdRoute
   '/api/webhooks/mittwald': typeof ApiWebhooksMittwaldRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/api/webhooks/mittwald'
+  fullPaths: '/' | '/instances/$instanceId' | '/api/webhooks/mittwald'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/api/webhooks/mittwald'
-  id: '__root__' | '/' | '/api/webhooks/mittwald'
+  to: '/' | '/instances/$instanceId' | '/api/webhooks/mittwald'
+  id: '__root__' | '/' | '/instances/$instanceId' | '/api/webhooks/mittwald'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  InstancesInstanceIdRoute: typeof InstancesInstanceIdRoute
   ApiWebhooksMittwaldRoute: typeof ApiWebhooksMittwaldRoute
 }
 
@@ -56,6 +66,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/instances/$instanceId': {
+      id: '/instances/$instanceId'
+      path: '/instances/$instanceId'
+      fullPath: '/instances/$instanceId'
+      preLoaderRoute: typeof InstancesInstanceIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/webhooks/mittwald': {
@@ -70,6 +87,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  InstancesInstanceIdRoute: InstancesInstanceIdRoute,
   ApiWebhooksMittwaldRoute: ApiWebhooksMittwaldRoute,
 }
 export const routeTree = rootRouteImport
